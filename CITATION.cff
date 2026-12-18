@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article and identify the software version used. The DOI is provisional."
+type: software
+title: "A006622: Rectangular Zarankiewicz thresholds, certificates and search programs"
+authors:
+  - family-names: Corti
+    given-names: Carlo
+    email: carlo.corti@outlook.com
+abstract: "Programs, binary incidence matrices, search evidence and Lean proofs for the thresholds forcing an all-one three-by-four submatrix in n by n+1 matrices for n from 12 to 16."
+keywords:
+  - A006622
+  - Zarankiewicz problem
+  - extremal combinatorics
+  - exhaustive search
+  - Lean
+license: MIT
+version: v1.0
+# Intended date for this draft. Confirm before release.
+date-released: 2026-12-18
+repository-code: "https://github.com/carcorti/A006622"
+doi: "10.5281/zenodo.xxxxxxxx"
+url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+preferred-citation:
+  type: article
+  title: "Five rectangular Zarankiewicz thresholds for three rows and four columns"
+  authors:
+    - family-names: Corti
+      given-names: Carlo
+      email: carlo.corti@outlook.com
+  year: 2026
+  doi: "10.5281/zenodo.xxxxxxxx"
+  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"

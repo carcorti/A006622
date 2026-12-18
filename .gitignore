@@ -1,0 +1,21 @@
+# Local builds and interpreter caches
+/src/a006622
+*.o
+__pycache__/
+*.pyc
+/formal/*.olean*
+/formal/*.ilean
+/formal/*.log
+!/formal/replay.log
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.synctex.gz
+
+# Local search and editor files
+state
+next
+.env
+*.swp
+*~

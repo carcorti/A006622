@@ -1,0 +1,6 @@
+state_sha256=5d97c37180f06308a55423afecdfa1a3b127774e52c8e54a746266fb3e429b2e stride=1 offset=0 SEARCH W=152 session=1 generation=1 jobs=0/14511 seven=0 kept=0 nodes=0 status=PARTIAL elapsed=0.425
+state_sha256=dde48b672cdf097d6acc339f21d10b90b18032f0ea545964d2cf2faa27f96d59 stride=1 offset=0 SEARCH W=152 session=1 generation=2 jobs=13263/14511 seven=39686864 kept=570918 nodes=50585934 status=PARTIAL elapsed=20.433
+state_sha256=588cf88d176728cd2d6519244544ad13112e0d77efbc2e3665abdd26b0253bfb stride=1 offset=0 SEARCH W=152 session=1 generation=3 jobs=13832/14511 seven=135526741 kept=719878 nodes=153448984 status=PARTIAL elapsed=40.441
+state_sha256=fb264d41d4c42bdae1227f8d500435c9e3a5d188a225c002aff3b2fac2ed693d stride=1 offset=0 SEARCH W=152 session=1 generation=4 jobs=14489/14511 seven=234727668 kept=833055 nodes=259670672 status=PARTIAL elapsed=60.448
+state_sha256=f4b7416ef0888c243de8e722ca560ecfc392cf337029889faabec6b4cbdab20c stride=1 offset=0 SEARCH W=152 session=1 generation=5 jobs=14511/14511 seven=247129926 kept=870753 nodes=272846732 status=EXHAUSTED elapsed=67.379
+SESSION_OK

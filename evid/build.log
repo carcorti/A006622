@@ -1,0 +1,8 @@
+99a63dd74a8c7e501c2e05791ae96e2933aa2ee34a540cdd63d881e777e1ae8f  src/Makefile
+54b1bd81be2d5ed5b9e4f624f06963efc4008a6afc1f5f8ce300f12209158663  src/a006622
+4977f461c0d0425f0f6d23ca77345f087d6e47181e582d6de7774393dbb16492  src/a006622.c
+PASS subtree 1919 152 7 {'nodes': 33, 'seven': 6, 'kept': 1}
+PASS subtree 4528 152 6 {'nodes': 72, 'seven': 24, 'kept': 3}
+PASS subtree 15973 151 7 {'nodes': 77, 'seven': 27, 'kept': 5}
+PASS subtree 27928 151 6 {'nodes': 133, 'seven': 6, 'kept': 2}
+PASS roots 773 nonempty 493 jobs 43247 {152: 14511, 151: 28736}

@@ -1,0 +1,1128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Five rectangular Zarankiewicz thresholds for three rows and four columns}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The least weights forcing an all-ones submatrix on three rows and four
+columns in binary matrices of size $n\times(n+1)$ are
+$97,109,122,137,151$ for $12\le n\le16$, respectively.
+An obstruction on seven points and a multiplicity argument settle
+the first case using two upper bounds of Rosero. Signed column deficits
+reduce the second to a finite classification which also gives uniqueness
+of the extremal $12\times14$ matrix up to independent permutations of rows and columns.
+Using finite bounds of Kay, searches on fifteen columns give the
+square maximum 128 at order 15. Rigidity on the edges of $K_5$
+then closes Ye's interval $[144,145]$ at order 16 by proving
+that the square maximum is 144. One program makes
+two exhaustive decisions on seventeen columns. Excluding weight 151
+alone suffices for the last rectangular upper bound. Lean verifies the
+five constructions and selected exclusion arguments. The resulting
+interval for the next forcing weight is $[164,168]$.
+\end{abstract}
+\noindent\textit{Key words and phrases.} Zarankiewicz problem, binary matrix,
+triple intersection, extremal set system, computer-assisted proof, OEIS A006622.
+
+\section{The rectangle and its two neighbours}
+Write $Z(m,N)=z(m,N;3,4)$ for the maximum number of ones in an
+$m\times N$ binary matrix in which any three distinct rows have at
+most three common ones. Equivalently, every four distinct columns have
+at most two common rows. The selected rows and columns need not be consecutive. Equal supports
+are allowed at distinct indices. Transposition gives $z(N,m;4,3)$.
+We also use $B(m,N)=z(m,N;2,4)$, with the same convention of counting
+rows first. These conventions agree with Kay \cite[Definitions 1.2--1.3]{kay}.
+
+Erasing a one preserves avoidance. Consequently every weight from zero
+through the maximum occurs, and excluding one weight excludes all
+larger ones. Thus the threshold in OEIS A006622 \cite{seq} is
+$a(n)=Z(n,n+1)+1$.
+
+\begin{theorem}\label{main}
+Using the upper bounds of Kay and Rosero in Table~\ref{inputs},
+the constructions in Appendix~\ref{cert} and the arguments in
+Sections~\ref{twelve}--\ref{search}, including one exhaustive
+implementation for the rectangle at order 16, we have
+\[
+\begin{array}{c|rrrrr}
+n&12&13&14&15&16\\\hline
+Z(n,n+1)&96&108&121&136&150\\
+a(n)&97&109&122&137&151
+\end{array}
+\]
+Moreover $Z(15,15)=128$ and $Z(16,16)=144$. The matrices attaining
+$Z(12,14)=102$ constitute one class under independent permutations of
+rows and columns.
+\end{theorem}
+
+The neighbouring widths are $n$ and $n+2$. They occur naturally
+when one deletes or appends a column. Guy's tables
+\cite[Table 5]{guy} give historical context for the forcing convention.
+In comparing earlier results we considered both $(m,N;3,4)$ and
+$(N,m;4,3)$. For example, the equal-sided forbidden blocks in
+Tan's SAT study \cite{tan} concern different cells.
+
+\paragraph{Sequence record.}
+The entry by N.~J.~A. Sloane, its history and its b-file, consulted on
+18 December 2026, agree with a locally preserved copy of the sequence through index 11.
+Revision 35 was approved on 8 June 2026. The terms starting at 3 are
+$12,18,26,33,41,51,61,73,85$. The entry credits Max Alekseyev with
+$a(8)$ and records Sean A. Irvine's suggestion concerning the name
+(2 February 2024). It credits Alex Towell with $a(9),a(10),a(11)$
+(22 March, 5 and 6 June 2026). Towell's corrected account
+\cite[Theorem 2.1]{towell} gives the corresponding maxima $60,72,84$.
+
+Two kinds of prior results enter the argument. We take numerical upper
+bounds from Kay \cite[Tables A.3 and A.5, pp.~37--38]{kay}, reading
+$m$ horizontally and $N$ vertically, and use Rosero's reported
+$Z(11,13)=89$ and $Z(12,12)=90$ \cite{ros} in Section~\ref{twelve}.
+The two entries are in Rosero's version 4 certificate registry
+(\texttt{CERTIFICATES.md}, sections on these dimensions).
+We use the reported upper bounds without replaying the SAT proofs.
+Rosero also reports $Z(12,14)=102$. We give a separate upper argument
+for this value in the course of classifying equality.
+For lower bounds we use specific matrices, including those of Rosero
+and Ye \cite{ros,ye}, irrespective of optimality. The comparison with
+the OEIS record concerns the indicated revision and implies no claim
+of priority.
+
+Ye's separate SAT study \cite[Main Computational Theorem, part (a)]{yeupper}
+reports $144\le Z(16,16)\le145$. Our argument closes this gap
+without using that upper bound. Kay's Table A.5 does not list the
+five target rectangles, the two larger squares or the $12\times14$
+cell. Tables~\ref{inputs} and~\ref{chain} distinguish the inputs
+from the conclusions of this paper.
+
+\begin{table}[htbp]
+\centering\small
+\caption{External numerical premises. A range in the third column
+lists consecutive values of $N$. Read Kay's exact entries as upper
+bounds only, with $m$ across the page and $N$ down it.
+A.3 is on p.~37 and A.5 on p.~38.}\label{inputs}
+\begin{tabular}{lrrll}
+\toprule
+Source and function&$m$&$N$&Bounds in order&Section\\\midrule
+Rosero $Z$&11&13&89&2\\
+Rosero $Z$&12&12&90&2\\
+A.3 $B$&11&8--14&52,57,60,66,67,70,74&3\\
+&12&8--14&56,61,65,71,73,76,80&3\\
+&13&13--15&81,86,91&4\\
+&14&13--15&87,92,98&4\\
+&15&10--11&80,86&5\\
+&15&14--15&98,105&6\\
+A.5 $Z$&9&14&78&3\\
+&12&7--8&60,65&4\\
+&13&7--8&64,70&4\\
+&8&15&74&4,6\\
+&14&9--10&82,89&6\\
+&5,6,7&17&55,65,73 (in order of $m$)&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kay's appendix distinguishes computer searches from earlier tabulations
+and flags corrections to Guy. We rely on the printed entries, without
+a separate certification of their derivations. In particular, increasing
+$Z(9,14)$ by one would lose the light-row reduction below. Increasing
+any of $B(14,13),B(15,10),Z(14,9),B(15,15)$ by one would respectively
+lose the stated exclusion of a thirteen, the forced equality on ten
+columns, the exclusion of eight common columns at 151, or the row
+bound at fifteen. The search domains are also sensitive to one-unit changes.
+Holding the other filters fixed, replacing $Z(8,15)\le74$ by
+$Z(8,15)\le75$ expands the list at weight 122 from 28 to 50 profiles.
+At weight 151, increasing the bound on $Z(7,17)$ from 73 to 74
+increases the number of profiles from 162 to 186. Independently,
+raising the bound on $Z(14,10)$ from 89 to 90 admits more initial
+pairs of intersection seven and increases the number of roots
+from 453 to 486. These comparisons concern the coverage required
+by the reductions in Sections~\ref{fifteen} and~\ref{search}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Provenance and logical order. R and Y denote Rosero and Ye.
+The last column describes the upper argument given here.}\label{chain}
+\begin{tabular}{lll}
+\toprule
+Cell and maximum&Witness&Decisive step\\\midrule
+$12\times13$, 96&R, delete column&Seven points and multiplicities\\
+$12\times14$, 102&R, value known&One orbit and 66 failed flips\\
+$13\times14$, 108&R, delete column&Heavy orbits and reinsertion\\
+$14\times15$, 121&This paper&108, then 28 profiles\\
+$15\times15$, 128&R&121, then 15 profiles\\
+$15\times16$, 136&This paper&Average from 128\\
+$16\times16$, 144&Y&128 and 136, then $K_5$\\
+$16\times17$, 150&R, delete row&144 and 136, then search\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How the bounds propagate.}
+Deleting each column in turn counts every one $N-1$ times. Deleting
+rows gives the other inequality in
+\begin{equation}\label{del}
+ (N-1)Z(m,N)\le N Z(m,N-1),\qquad
+ (m-1)Z(m,N)\le m Z(m-1,N).
+\end{equation}
+At weight $W$, deleting a row or column shows that every row
+weighs at least $W-Z(m-1,N)$ and every column at least $W-Z(m,N-1)$.
+A row of weight $r$ leaves a $(2,4)$-avoiding matrix on its support
+after that row is removed. Two rows with $t$ common positions leave
+at most three ones per remaining row on those positions. We repeatedly
+balance integer counts to minimize sums of squares or of $\binom{x}{2}$,
+since transferring a unit from the larger to the smaller of two counts
+differing by at least two decreases either sum.
+
+\paragraph{Constructions.}
+Appendix~\ref{cert} encodes all lower bounds used for equality.
+Deleting column 2 of Rosero's $12\times14$ matrix of weight 102 and
+column 9 of his $13\times15$ matrix of weight 114 removes six ones
+in each case. Deleting row 3 of his $17\times17$ matrix of weight 158
+removes eight. These give $96,108,150$, with indices starting at one.
+The weight-121 example arose from a support search with nine
+nines and five eights. Section~\ref{fifteen} explains how to obtain
+the weight-136 example. The square
+witnesses at 128 and 144 are due to Rosero and Ye respectively.
+
+\section{A heavy row on thirteen columns}\label{twelve}
+Suppose a $12\times13$ matrix has weight 97. By the two Rosero
+bounds each row weighs at least eight and each column at least seven.
+There is one row $H$ of weight nine and eleven of weight eight.
+
+\begin{lemma}
+Five pairs of points on a seven-point set, counted with multiplicity,
+include three whose union has size at most four.
+\end{lemma}
+\begin{proof}
+Two equal pairs work with any third. Otherwise form a simple graph.
+A component with three or more edges contains a connected set of
+three edges, on at most four vertices. In the remaining case each
+nontrivial component is a tree with one or two edges. The five edges require at least three
+such components. Each tree has one more vertex than edge, so at
+least $5+3=8$ vertices are needed, exceeding the seven available.
+\end{proof}
+
+For two rows with intersection size $t$, the other rows give
+$5t\le10\cdot3$. Equality at six forces all six columns to weigh seven
+and each other row to use three of them. If one of the pair is $H$,
+each other row uses five of the seven outside positions. Fix one of the
+six common columns. The five further rows through it give five pairs
+of outside zeros. By the lemma three of these rows share at least
+three outside ones as well as the fixed column, a contradiction.
+
+This excludes six only for pairs involving $H$. For two other
+rows we retain the equality condition on column weights. In that
+case $H$ could use six outside positions, so the five-pair argument
+would not apply.
+
+Let $D$ be the nine positions of $H$ and $E$ the other four. The
+eleven rows have between $9\cdot6=54$ and $11\cdot5=55$ incidences
+on $D$. The lower bound counts at least six further entries per
+column, the upper at most five per row. Each row uses at least four
+positions of $D$ since $|E|=4$. With 54, one fills $E$ and ten use
+triples of $E$. There are only four triples to choose from. Three
+use the same triple. Together with the row filling $E$ they have
+$3\cdot5+4>2|D|$ incidences on $D$, so three share a fourth position.
+
+With 55, group the rows by the omitted point of $E$. Four in a group
+would give $20>2|D|$ incidences and the same contradiction.
+The sizes are $3,3,3,2$, so the columns of $E$ weigh $8,8,8,9$ in
+some order. A pair within a group meets in at most two points of $D$,
+since total intersection six requires columns of weight seven.
+In a group of three, inclusion--exclusion on $D$ gives union size
+at least $15-3\cdot2=9$. Equality forces each pair to meet twice
+and the triple intersection there to be empty.
+
+For such a pair let its two common positions in $D$ be $x,y$.
+Each of the nine other rows among the eleven shares at least two
+of the pair's three positions in $E$, so none contains both $x,y$.
+The third member of the group contains neither. Thus $x,y$ have at
+most $4+8=12$ incidences together among the eleven, hence exactly
+six each. But $55=9\cdot6+1$ requires one position of multiplicity
+seven. Two occurrences within a group of three would make it one
+of the positions just proved to have multiplicity six. Thus it can
+occur at most once in each group of three and at most
+twice in the last group, giving at most five. This proves $Z(12,13)=96$.
+
+\section{Signed deficits and the equality class}\label{def}
+Consider $(m,W)=(12,102)$ or $(13,109)$ with 14 columns.
+Kay gives $Z(9,14)\le78$. The ninth largest row weighs at most eight.
+Indeed the top nine sum to at most 78, less than $9^2$.
+Rows 10 through $m$ therefore weigh at most eight each and sum to
+at least $102-78=24$ or $109-78=31$, respectively. In the second case there can
+be one seven. Removing it gives exactly the first problem. We postpone
+reinsertion and assume for now that all rows weigh at least eight.
+
+For column weights $c_j$ put $d_j=8-c_j$, $Q=\sum_jd_j^2$,
+$D_i=\sum_{j\in R_i}d_j$ for row support $R_i$, and $r_i=|R_i|$.
+Negative deficits are essential. Counting incidences twice gives
+\[
+ D_i\ge7r_i-B(m-1,r_i),\qquad
+ \sum_i D_i=\sum_j(8-d_j)d_j=8(112-W)-Q.
+\]
+Indeed the other rows on $R_i$ have $7r_i-D_i$ ones. The necessary
+upper inputs from Kay are
+\[
+\begin{array}{c|rrrrrrr}
+r&8&9&10&11&12&13&14\\\hline
+B(11,r)&52&57&60&66&67&70&74\\
+B(12,r)&56&61&65&71&73&76&80
+\end{array}
+\]
+For twelve rows $D_i\ge4+2(r_i-8)$ gives $Q\le80-48-12=20$.
+For thirteen $D_i\ge2(r_i-8)$ gives $Q\le24-10=14$.
+Seven positions shared by a pair would have deficit at least
+$56-14-3(m-2)$. For twelve rows this is 12, costing at least
+$5\cdot4+2=22$ in squares. For thirteen it is nine, whereas
+the total positive deficit is at most $(Q+\sum d_j)/2\le17/2$
+by $|d_j|\le d_j^2$. Thus every pair meets in at most six and
+its weights sum to at most 20. A row of weight at least twelve
+would leave every other weight at most eight, and itself could
+weigh at most twelve by the same pair bound. This misses both totals.
+
+Two tens must cover all columns and meet in six. Their incident
+deficits are each at least ten or five, improving the respective
+linear bounds by two or one per row. For twelve rows this gives
+$Q\le16$, while the common six have deficit at least $20-10=10$,
+costing at least 18. For thirteen rows $Q\le12$, while these six
+have deficit at least $10-3=7$, costing at least nine. The complement
+sums to at most $-4$, costing at least four more.
+
+The excess $W-8m$ is six for twelve rows and five for thirteen.
+Partition it into positive parts $r_i-8$ of size at most three.
+A three excludes any other part above one by the pair sum bound
+20, and two twos would give the excluded pair of tens. Table~\ref{heavy} lists every possibility.
+\begin{table}[ht]
+\centering
+\caption{Heavy supports on fourteen columns. Types retain row labels
+and forget column order. Orbits also forget labels within each weight.
+Leaves count completed sets of eights for fixed representatives.}
+\label{heavy}
+\begin{tabular}{cccrrrr}
+\toprule
+Case&$m$&Heavy weights&Eights&Types&Orbits&Leaves\\\midrule
+A&13&$11,9^2$&10&3&3&0\\
+B&12&$11,9^3$&8&10&4&0\\
+C&13&$10,9^3$&9&108&27&0\\
+D&12&$10,9^4$&7&76&9&0\\
+E&13&$9^5$&8&2115&36&0\\
+F&12&$9^6$&6&5685&25&4\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Enumerating the heavy rows.}
+Exponents denote multiplicity. A pair meeting in six exists among
+these rows. An eleven and a nine force it by their union. A ten
+and three nines have 37 incidences on fourteen positions, giving at
+least $9\binom32+5\binom22=32$ pair coincidences, above $6\cdot5$.
+Five nines similarly give at least $11\binom32+3\binom42=51>10\cdot5$.
+Start with such a pair, trying both $(10,9)$ and $(9,9)$ in C and D.
+Insert the remaining heavy rows in decreasing weight order. Split each
+class of identical columns into ones followed by zeros, trying every
+split of the required total size. Reject pairs exceeding six and
+triples exceeding three. Identify equal column multisets over all
+admissible row orders. This gives 104 representatives.
+
+A second generator dispenses with the initial pair. Starting with
+fourteen empty words, replace each word of multiplicity $b$ by
+its two extensions with multiplicities $b-j,j$ for all $0\le j\le b$,
+subject to the row weight and intersection tests. Deleting the last
+bit recovers the parent multiset uniquely. For each supplied
+representative remove its entire equal-weight row orbit from the
+result, requiring containment before removal and an empty remainder.
+This gives the types and checks the orbit counts in Table~\ref{heavy}.
+
+\paragraph{Completing a representative.}
+Form all eight-subsets compatible with the heavy rows. Join two if they
+meet in at most six and form an allowed triple with every heavy row.
+Recursively choose a vertex, retaining only earlier neighbours in a
+fixed ordering and enforcing the triple test against the new vertex
+and every previously chosen eight. Stop if too few vertices remain.
+Every feasible set admits this ordering since repeated eights are
+impossible. The second implementation uses the opposite traversal
+and keeps the sets $U,V$ of four-subsets used at least once and
+at least twice. For a row with four-subsets $F$, reject if
+$F\cap V\ne\varnothing$, otherwise replace
+$(U,V)$ by $(U\cup F,V\cup(U\cap F))$. This tests exactly the
+forbidden configuration. Initialize by inserting the heavy rows.
+
+The value $104$ used to compute the number of postponed rows
+in the second program is $13\cdot8$, the baseline weight.
+For heavy excess $e$, the expression $104+e-109$ is zero or one.
+Both traversals give the leaf counts shown. At each of the four
+leaves the second checker compares column multisets after permuting
+the rows of Rosero's weight-102 matrix. The source orders used,
+each twice, are
+\[
+(1,2,8,3,4,5,7,9,12,6,11,10),\quad
+(1,2,8,3,4,5,6,11,10,7,9,12).
+\]
+Equality of multisets supplies a column bijection. Thus there is one
+class, although there are four leaves. Each of the $168-102=66$ zero positions of the source fails
+the triple test upon changing it to one. If an avoiding matrix of
+weight 103 existed, erase a one and transport the resulting matrix
+to Rosero's by the two permutations. Restoring the erased entry at
+its transported position would give an allowed flip, a contradiction.
+
+For reinsertion the first traversal also filters the new row by the
+pair cap six. We rely instead on the second checker's unrestricted
+test. It verifies that every
+one of the $\binom{14}7=3432$ possible appended rows contains a
+saturated four-subset at each leaf. This test needs no pair assumption
+on the row of weight seven. It closes the postponed case, while A, C
+and E exclude 109 without it. Hence $Z(13,14)=108$.
+
+\section{Two exclusions on fifteen columns}\label{fifteen}
+The same profile and support enumeration handles two different problems. First
+exclude 122 on $14\times15$. Then use the resulting maximum 121 to
+exclude 129 on $15\times15$. The latter exclusion pays for an entire
+extra column by averaging.
+
+\subsection{Profiles}
+Write the weights in nonincreasing order. Equation~\eqref{del} gives
+$Z(13,15)\le\lfloor15\cdot108/14\rfloor=115$, so the minimum row
+weight at 122 is seven. At 129 it is eight, conditional on the
+first exclusion. For $r=13,14,15$ use
+\[
+ W\le r+B(m-1,r)+(m-1)(15-r).
+\]
+Kay's three bounds for $m-1=13$ are $81,86,91$, giving
+$120,113,106$. For $m-1=14$ they are $87,92,98$, giving
+$128,120,113$. Thus the maximum row weight is at most twelve.
+
+For a pair of weights $a,b$ sharing at least $t$ columns,
+\[
+ W\le a+b+3(m-2)+Z(m-2,15-t).
+\]
+At $t=8$ the last term is at most 60 or 64 respectively by Kay,
+so even $a+b=24$ fails. Thus $a+b\le15+7=22$.
+At $t=7$ the last term is at most 65 or 70, requiring
+$a+b\ge21$ or $20$, respectively. This excludes repeated rows,
+including repeated sevens. Finally $Z(8,15)\le74$ bounds the first
+eight weights. Generate all sorted tuples with the stated length,
+total, individual range, first-two sum at most 22 and first-eight
+sum at most 74. Table~\ref{profiles} gives the counts.
+\begin{table}[ht]
+\centering
+\caption{Profiles by maximum weight and recursive calls, including
+prefixes. Neither traversal reached a full matrix.}\label{profiles}
+\begin{tabular}{ccrrrrrr}
+\toprule
+$m$&$W$&9&10&11&12&Primary&Audit\\\midrule
+14&122&3&10&11&4&2\,187\,260&1\,440\,254\\
+15&129&1&4&7&3&1\,449\,069&2\,250\,351\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why temporary restrictions matter}
+Choose the lexicographically greatest row-major word in the orbit
+under column permutations and permutations within each row weight,
+with $1>0$. Rows of the same weight decrease strictly. Columns
+decrease weakly as vertical words. A pair of adjacent columns still
+equal on a prefix may receive $11,10,00$ in the next row. After the
+first difference it is unconstrained. In particular a candidate
+rejected for $01$ must remain available for later use if the tie
+splits. Every prefix is maximal under its own weight-preserving
+permutations followed by sorting columns, since the same column permutation
+can be applied to all suffix rows without changing the first improved
+bit. If the maximum weight is nine, move any two nines to the front
+and sort columns. The first row always starts with nine ones and ends
+with six zeros. The second starts with exactly the intersection size
+in ones. A larger intersection would improve the word, even if neither
+row of the competing pair was originally first. Thus the first two
+nines maximize intersection among all nines.
+
+Here is the common recursion. A pool contains supports of the requested
+weight passing permanent tests. The prefix is $P$ and $q$ is the
+length of the remaining run of equal weights.
+\begin{verbatim}
+visit(P, pool):
+    if all rows present: report a solution and stop
+    if size(pool) < q: return
+    for X in pool respecting current column ties:
+        T = P followed by X
+        if selected prefix test fails on T: continue
+        if q > 1:
+            L = members of pool strictly below X in row order
+            remove Y with |Y intersect X intersect R| > 3 for R in P
+            apply any valid pair bounds to L
+        else if another weight follows:
+            L = all supports of that weight compatible with T
+        else: L = empty
+        visit(T,L)
+\end{verbatim}
+Start with the full first domain. Compatibility checks every earlier
+pair. Update a tie at $j,j+1$ by conjunction of its old value with
+$X_j=X_{j+1}$. After choosing $X$ the shortage test uses $q-1$
+for the continuing run, or the new run length on changing weights.
+Always count the permanent pool before the temporary tie filter.
+By induction the chosen representative always has its next row
+in the pool, and each extension tests all newly formed triples.
+Depth increases and each domain is finite.
+
+The primary implementation generates profiles by combinations with
+replacement. For fixed weight let $M(P,h)$ be the set of candidates
+meeting a position set $P$ in more than $h$ points. For $j\in P$,
+$P'=P\setminus\{j\}$ and $C_j$ the candidates containing $j$,
+\[
+ M(P,h)=M(P',h)\cup(C_j\cap M(P',h-1)).
+\]
+Use the full domain for $h<0$ and the empty set for $|P|\le h$.
+This recurrence implements both triple and pair tests by bit sets.
+For a fresh weight the pair cap against prior rows is seven.
+Within a run the cap against the new row is seven for weights at
+least ten and six for weights at most nine since the latter pair sum
+is at most 18. For maximum nine, after choosing the second nine use
+the first intersection as the cap for subsequent pairs of nines.
+Test prefix maximality at lengths three and four by splitting ties.
+
+The audit generates weight multiplicities, reverses bit orientation
+and explicitly bans all supersets of every four-subset of an earlier
+pair intersection. It omits numerical pair pruning and tests maximality
+at length four by literal permutations and sorting. It shares the
+ten initial nines of the three maximum-nine profiles at 122, and
+common profile prefixes at 129. Until a split, only the shortest
+required run may be used for a shortage test. Every successor weight
+is explored, with a fresh pool on a weight change. This explains why
+the counts in Table~\ref{profiles} need not agree. The primary program reads the most significant bit first,
+and the audit reads the least significant bit first. Reversing all
+columns preserves the problem. The two programs
+share the profile proof, the exclusion of repeats and the
+lexicographic argument. The primary count includes every recursive
+call separately per profile. The audit counts shared calls once
+and includes separate suffix calls after a split. Summing isolated
+runs would count some prefixes repeatedly. The Python traversals
+were checked with Python 3.12.3. Exhaustion gives
+$Z(14,15)=121$ and then $Z(15,15)=128$.
+
+\subsection{An extendible square}
+By \eqref{del}, $15W\le16\cdot128=2048$ on fifteen rows and
+sixteen columns. Thus $W\le136$. Deleting a row of Ye's regular
+16-square gives 135. To gain one, seek a weight-128 square with
+eight nines and seven eights. Give all seven eights and one
+distinguished nine a one in the extra column. During the search
+require every triple of eights to share at most two old positions,
+and remove a nine from consideration if it shares three with two
+eights. These are precisely the new triple restrictions for this
+choice of extension. The eight starting supports were selected in a search up to
+row and column permutations. Recover them by dropping the last bit
+of the first eight words at weight 136 in Appendix~\ref{cert}.
+The distinguished nine is row two. Its verification uses only the finished matrix.
+No assertion about the number of extendible squares is needed.
+
+\section{A saturated row and the edges of a complete graph}\label{sat}
+We first exclude weight 145 on the 16-square. Deleting any row
+leaves at most 136, forcing fifteen nines and one ten. Delete a nine
+and a column of weight $c$ with entry $e$ in that row. Then
+$145-9-c+e\le128$, so $c\ge8+e$. Equality at eight forces zeros
+in all fifteen nines and is impossible. The columns too are fifteen
+nines and one ten. On the ten positions $D$ of the heavy row $H$,
+the other rows have at least 80 ones and at most $B(15,10)=80$
+by Kay. Every column in $D$ already has at least eight ones
+outside $H$. Equality in the sum forces eight in each, so all ten
+columns weigh nine.
+
+The same situation arises at weight 153 on $16\times17$ once the
+square exclusion has been proved. Deleting any column then forces
+its weight to be at least nine, hence exactly nine throughout.
+Any eleven positions of a row would carry 88 other ones, exceeding
+Kay's $B(15,11)=86$. Averaging now supplies a row of weight ten.
+
+\begin{lemma}\label{rigid}
+In either situation the fifteen restrictions other than $H$ to $D$
+are, up to relabelling, the complements of the five vertex stars of
+$K_5$ and ten Hamilton cycles obtained by omitting a complementary pair.
+\end{lemma}
+\begin{proof}
+Seven common positions of two rows would have at least $7\cdot7=49$
+other ones and at most $14\cdot3=42$. Each of the fourteen remaining rows, including $H$ if present
+among them, is bounded by the triple condition. Taking one row
+of the pair to be $H$ bounds every restriction to $D$ by six. Their sum 80 forces at least five sixes. Their
+pairwise intersections on $D$ are at most three by adjoining $H$.
+Complements of the sixes are fours meeting in at most one point.
+Six such fours would distribute 24 incidences over ten points, giving
+at least $6\binom22+4\binom32=18$ pair coincidences, above 15.
+There are exactly five sixes and the remaining ten must be fives.
+
+The five fours give at least ten coincidences and at most ten.
+Every point therefore belongs to two fours and every pair of fours
+meets once. Regard the fours as vertices and their intersections as
+edges. Each four becomes a star. Each restricted five meets every
+star at least twice, as it meets the complementary six at most three
+times. Its degree sum is ten, so it is a simple 2-regular graph on
+five vertices, necessarily a cycle. The cycles are distinct by the
+intersection bound three. Each edge occurs in three sixes and in
+five chosen cycles. Among all $4!/2=12$ Hamilton cycles each edge
+occurs six times by symmetry. Thus the two omitted cycles partition
+the edges. Following one omitted cycle in order labels it
+$0,1,2,3,4,0$ and carries its complement along.
+\end{proof}
+
+\paragraph{Thirteen exceptions.}
+For each pair of outside columns let $I$ be the set of rows containing
+both. Every triple in $I$ shares at most one inside edge. The following
+finite calculation determines the largest possible sets and the cost
+of attaining that size.
+\begin{verbatim}
+E = all two-subsets of {0,1,2,3,4}
+C = all five-subsets of E of degree two at every vertex
+for O in C:
+    R = five star complements followed by C minus {O, E minus O}
+    for k in {5,6}:
+        for I in all k-subsets of the fifteen indices:
+            h = max size of the intersection over triples in I
+            if h <= 1: record k, h and number of sixes in I
+\end{verbatim}
+For each omission, none of the 5005 six-subsets survives. Of the
+3003 five-subsets exactly thirteen survive, all with $h=1$.
+One contains five sixes, ten contain two, and two contain none.
+The labelling in Lemma~\ref{rigid} shows why a single omission
+suffices. A surviving five cannot occur for two distinct outside
+pairs. Their union has at least three columns, and a triple attaining
+$h=1$ would share four positions.
+
+Write $u_i$ for the outside row weights of the fifteen rows and $p$
+for the number of outside columns. Double counting gives
+\[
+ \sum_i\binom{u_i}{2}=\sum_{\text{outside pairs}}|I|
+ \le4\binom p2+13,\qquad \sum_i u_i=W-90.
+\]
+At $p=6$ a sum of 55 requires at least $5\binom32+10\binom42=75>73$.
+Thus Ye's 144 is optimal. We may now apply the rectangular reduction
+above. At $p=7$ a sum of 63 costs at least
+$12\binom42+3\binom52=102>97$, excluding 153.
+Even 62 costs 98, so the outside limits in this family are 54 and
+61. The latter bound requires the rigid configuration. It does
+not dispose of general matrices of weight 152 or 151.
+
+\section{The two remaining weights on seventeen columns}\label{search}
+We now describe the exhaustive part of the proof for $16\times17$.
+The two decisions have separate domains, even though erasure means
+that a complete negative decision at 151 would suffice by itself.
+
+\subsection{The profile and a distinguished pair}
+Let $W=152$ or $151$. By deletion each column weighs at least
+$W-144$. Also $Z(15,17)\le\lfloor17\cdot136/16\rfloor=144$, so
+each row weighs at least $W-144$. For a row of weight $r\ge15$,
+averaging over its fifteen-subsets and using Kay's $B(15,15)=105$
+bounds the other incidences on its support by $r B(15,15)/15=7r$, since a uniformly chosen fifteen-subset
+retains a fraction $15/r$ of its incidences in expectation. This gives
+$W\le r+7r+15(17-r)=255-7r\le150$.
+For $r=14$, $B(15,14)=98$ forces at least 39 ones on the outside
+three columns. At least nine other rows fill all three, since each
+remaining row contributes at most two. These nine need at least
+$9\cdot4$ inside ones, whereas each inside position can occur in
+at most two of the nine. Indeed, any three of them already share
+the three outside columns, so a common inside position would be
+a fourth. Since $36>2\cdot14$, we obtain $r\le13$.
+
+For a pair $X,Y$ of weights $a,b$ with intersection size $t$,
+eight common columns would give
+$W\le26+14\cdot3+Z(14,9)\le26+42+82=150$. Consequently
+\[
+ t\le7,\qquad a+b=|X\cup Y|+t\le17+7=24.
+\]
+At seven common columns $Z(14,10)\le89$ requires $a+b\ge W-131$.
+Equality forces every other row to use three of the seven positions.
+Repeated supports are impossible, since even two sevens would
+violate the weight-sum requirement at $t=7$.
+
+Generate nonincreasing profiles of length 16 in $[W-144,13]$ with
+total $W$. At lengths one through eight the partial sums are bounded
+respectively by
+\[
+ 13,\ 24,\ 39,\ 52,\ 55,\ 65,\ 73,\ 83.
+\]
+The third and fourth bounds are redundant. Lengths five through seven
+use Kay's $Z(m,17)$, and length eight follows by averaging over
+fifteen columns with $Z(8,15)\le74$, giving
+$\lfloor17\cdot74/15\rfloor=83$. In particular the eighth
+weight is at most ten.
+
+Fix any seven heaviest rows, breaking a boundary tie arbitrarily.
+Let their sum be $S$ and the seventh weight $r$. Kay bounds the first six by 65, so $S\le65+r$.
+The last nine weigh at most $r$ each, giving $W\le S+9r$.
+If $r\le8$,
+then $W\le65+10r\le145$. If $r=9$ then $S\ge151-81=70$,
+and otherwise $S\ge70$ directly. With $x_j$ their column degrees,
+\[
+ \sum_{i<k\le7}|R_i\cap R_k|
+ =\sum_{j=1}^{17}\binom{x_j}2
+ \ge4S-170\ge110>21\cdot5,
+\]
+since $\binom x2-4x+10=(x-4)(x-5)/2\ge0$ for integer $x$.
+Choose a pair attaining the maximum \emph{among these seven}.
+Its intersection $t$ is six or seven. When $t=6$, at least
+$4S-275$ pairs attain it, since $q$ such pairs contribute at most
+$21\cdot5+q$ coincidences together with the other pairs. The algorithm needs only existence.
+
+\subsection{From profiles to jobs}
+For every unordered pair of positions in the seven, place the
+heavier member first, the other second and the remaining five in
+nonincreasing weight order. Keep the last nine weights sorted.
+Try $t=6$ if $a+b\le23$ and $t=7$ if $a+b\ge W-131$.
+These tests impose the union constraint and the preceding necessary
+bound. Every maximizing pair is covered, including either labelling
+of equal weights by symmetry. A root consists of $W,t$ and the
+ordered seven weights. Store every distinct compatible nine-weight
+suffix with it. Roots may overlap.
+
+Read columns from the low bit upwards in the search. Sorting by
+decreasing vertical prefix forces four blocks $11,10,01,00$ of sizes
+\[
+ t,\quad a-t,\quad b-t,\quad 17-a-b+t.
+\]
+Append rows three and four by trying every support of the prescribed
+weight with descending bits within tied column classes, pair
+intersections at most $t$ and triple intersections at most three.
+Each resulting prefix with its root is a job. Of 773 roots, 493 give
+jobs. The counts by weight are
+\[
+\begin{array}{c|rrr}
+W&\text{profiles}&\text{roots}&\text{jobs}\\\hline
+152&65&320&14511\\
+151&162&453&28736
+\end{array}
+\]
+
+\subsection{The key at seven rows}
+For $J\subseteq\{1,\ldots,7\}$ let $F(J)$ count columns incident
+with all rows in $J$, including $F(\varnothing)=17$. If $n(T)$
+counts columns with exact incidence set $T$, then
+\[
+ F(J)=\sum_{T\supseteq J}n(T),\qquad
+ n(T)=\sum_{J\supseteq T}(-1)^{|J|-|T|}F(J).
+\]
+Indeed the coefficient of each strict superset cancels by the
+binomial theorem. In increasing order of nonzero subset masks
+(row $i$ has bit $i-1$), maximize the vector of 127 counts over
+permutations preserving the prescribed weights and giving the first
+two rows intersection $t$. This permits changes of the distinguished
+pair within the root. Equal keys have the same column multiset.
+
+\begin{lemma}[Transport to a retained prefix]
+Every avoiding matrix of the prescribed weight has a representative
+in a generated job with maximal key, an attached suffix and strictly
+decreasing masks within each equal-weight run of that suffix.
+\end{lemma}
+\begin{proof}
+Sort the weights and select the seven and a maximizing pair as above.
+The root construction includes their weights and the actual suffix.
+Among the finite allowed orders of these seven take one maximizing
+the key. Permuting these rows preserves avoidance and leaves the
+suffix in place. Now sort the columns by the seven-bit words,
+applying this permutation to all sixteen rows. Column permutations
+preserve every intersection count, so the key stays maximal. Each
+prefix obeys the current tie constraints and the pair and triple
+bounds. Its first four rows therefore form a generated job.
+If several orders tie, inversion gives the same sorted seven rows
+and a column bijection transports the suffix. Finally sort each
+equal-weight tail run by decreasing numerical mask. Repetition was
+excluded and the key ignores those rows. This last operation
+preserves the job, the key and every incidence condition.
+\end{proof}
+
+To compare orders, the first $d$ chosen rows fix the first $2^d-1$
+entries. A smaller alternative can be abandoned at its first
+difference. A larger one rejects the original, since once the pair
+condition holds, every partial weight-compatible order extends by
+matching the unused weights. At length one the weights force equality.
+This pruning occurs inside the permutation comparison at seven rows.
+
+\subsection{Traversal and verification}
+The following pseudocode specifies the decision search. Within a
+domain visit masks in increasing numerical order. Tail order refers
+to the rows of the matrix, independently of traversal order.
+\begin{verbatim}
+for each job:
+    extend its four rows to seven using the same prefix rules
+    for each resulting seven:
+        compare both tests for a maximal key
+        if nonmaximal: continue
+        clear the four cached tail domains
+        for each suffix attached to this root:
+            finish(seven, suffix)
+
+finish(P, L):
+    if L empty: verify both incidence tests and weight, report hit
+    k = first weight of L
+    for X of weight k passing the two matching candidate tests:
+        require all pair sizes <= 7 and all triple sizes <= 3
+        if previous row is in tail and has weight k:
+            require X numerically smaller than previous row
+        finish(P followed by X, remainder of L)
+\end{verbatim}
+A hit terminates the decision. At row eight release the column ties,
+reset the pair cap to seven and start a fresh pool even if the
+weight is unchanged. There is no ordering across this boundary.
+Tail weights lie in $[7,10]$. Each equal-weight run in the tail can
+be sorted strictly because repeats were excluded. Thus after choosing
+a maximal seven no further permutation of those rows or columns is
+needed. Induction on the remaining length proves coverage. All loops
+are finite and each descent adds one row.
+
+The primary test intersects masks directly. At the same weight it
+can reuse the preceding pool before temporary column restrictions,
+testing the newly added pairs and triples. For the other test, a
+pair intersection $P$ bans every superset of every four-subset of
+$P$. Generate this set directly at size four, take the empty set
+below four and otherwise take the union of the sets for
+$P\setminus\{j\}$ over $j\in P$. Every offending four-subset survives
+some deletion when $|P|>4$. The empty prefix has an empty ban set. After each insertion,
+copy the old bans and add those for every new pair. The table
+lookup checks the bound seven before use.
+At depths four through six the second test scans the full weight
+domain, checks ties separately and compares ordered child lists.
+At each retained seven reset all four cache sizes to $-1$,
+distinct from a computed empty list. For each needed tail weight,
+compare both domains against the seven
+rows once, then rescan that agreed base against the extra rows for
+the second test. The key is checked both by direct intersections
+with prefix comparisons and by summing exact column multiplicities
+over supersets and testing full permutations. Disagreement is fatal.
+
+These checks share the domains, roots, traversal, suffix selection
+and progress records. A separate Python program checks the entire
+four-row job catalogue and suffix associations, and compares subtree
+counts for jobs 1919, 4528, 27928 and 15973 (zero-based).
+Trial runs with different thread counts, interrupted trials,
+synthetic stage transitions and a separate positive harness at 150
+test implementation behaviour. Neither these tests nor pilot samples
+contribute to the exhaustive totals.
+
+\paragraph{A separate check of selected subtrees.}
+A separate Python traversal takes the four-row jobs and attached
+profiles from the same catalogue. It stores a domain as an integer
+with one bit per possible row, computes intersection thresholds by
+the recurrence of Section~\ref{fifteen}, compares relabelled subset
+scores, and visits children in reverse numerical order without
+production cursors. Within each $(W,t)$ stratum select completed jobs
+with $\mathrm{kept}>0$ and $10\,\mathrm{nodes}>11\,\mathrm{seven}$.
+In ascending stratum order, use one Python 3.12.3 generator
+seeded with 6622 and call \texttt{random.Random.sample} on lists
+ordered by job index, drawing
+one, two and one respectively from the inclusive node ranges
+$[10000,20000]$, $[30000,120000]$ and $[200000,500000]$.
+Two further jobs at 151, indices 34312 and 42249, have 13 and 12
+suffixes respectively, including profiles ending in seven.
+All eighteen triples of counters agree with the saved cursors,
+totalling 585932 seven-row prefixes, 66050 retained prefixes and
+1797028 completed edges. The deepest sampled prefixes have eleven
+rows. Thus the comparison does not exercise rows twelve through
+sixteen or the reporting of a solution. The separate positive
+test at weight 150 follows a prescribed path to a full matrix in
+the C program. The sample selection uses observed workload.
+It gives no statistical error bound and does not check every job,
+the scheduler or checkpoint recovery.
+
+\subsection{Recorded exhaustion}
+The author ran the C17 program on Linux Mint 22.3 (x86-64), AMD Ryzen 9 7940HS,
+with GCC 13.3, OpenMP and eight requested threads. The launcher
+sets the thread limit to eight, disables dynamic team sizing and
+processor binding, and limits virtual address space to 8~GiB.
+The start and resume invocations each request 880 seconds. These
+settings come from the retained launcher and build records.
+Jobs have separate
+cursors. A rank identifies the next unfinished child at each depth,
+with a separate suffix index. A return from a completed level resets
+its rank before the parent advances. A suspended call leaves the
+parent on that child. Reconstructing the ordered lists consequently
+restores the unfinished path. A job is complete only upon return
+from its whole depth-four traversal. The largest weight domain has
+$\binom{17}8=24310$ elements, within the 16-bit ranks. Counts use
+checked 64-bit arithmetic.
+
+\begin{table}[ht]
+\centering\small
+\caption{Full searches. The Seven column counts completed seven-row prefixes.
+Kept gives the number passing the key test. The Nodes column counts completed child
+edges below the four-row jobs. Time is elapsed wall-clock time in seconds
+at the recorded precision.}\label{run}
+\begin{tabular}{crrrrr}
+\toprule
+$W$&Jobs completed&Seven&Kept&Nodes&Time\\\midrule
+152&14511/14511&247129926&870753&272846732&67.379\\
+151&28736/28736&1070897500&34771856&5479856983&785.235\\\bottomrule
+\end{tabular}
+\end{table}
+
+Both sessions used \texttt{SEARCH}, stride one and offset zero.
+The first ended at generation 5 with \texttt{EXHAUSTED}. The second
+repeated that receipt, initialized weight 151 at generation 6 with
+zero counters and reached \texttt{EXHAUSTED} at generation 46.
+Both logs end with \texttt{SESSION\_OK}. The elapsed times in
+Table~\ref{run} sum to $852.614$ seconds. The monotonic clock starts in each invocation. The repeated receipt
+is part of the second invocation. It does not add a third time.
+The executable reports the counters upon completion of the
+corresponding work, with $\mathrm{nodes}\ge\mathrm{seven}\ge
+\mathrm{kept}$. The second process begins from a completed stage.
+Resuming unfinished jobs across processes was tested in trials.
+The final state retains
+both sets of completed cursors with zero ranks and no hit.
+Its internal digest covers the body, while the separate manifest
+covers the entire file including the appended digest.
+The executable digest stored in the state matches the full digest
+of the retained binary and the corresponding entry in the build log.
+These checks establish consistency of recorded coverage. They cannot
+authenticate the history or supply a second exhaustive traversal.
+The exclusion of 151 and the construction of weight 150
+complete the proof of Theorem~\ref{main}. The earlier decision at 152
+also checks the next higher weight under the same implementation.
+
+\section{What was formally checked}
+The accompanying Lean 4.36.0 development uses the bundled standard
+library \cite{lean}. The recorded clean build audits 24 declarations.
+Their reported axioms are subsets of \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The log records
+sequential kernel replay and fresh replay including imports. Both
+use the Lean kernel.
+
+\begin{itemize}
+\item \texttt{mem\_pick} and \texttt{cap\_iff} connect selection by
+position to the triple test. Theorems \texttt{lower12} through
+\texttt{lower16} verify dimensions, valid duplicate-free indices
+within rows, weight and the universal triple condition. The last
+formal matrix reverses the printed column order.
+\item For five outside supports of size five on seven points,
+\texttt{obstruction} treats distinct supports listed in the order
+of the 21 possible blocks. The separate theorem \texttt{repeated}
+covers two copies of a block together with any third block. The passage
+to those supports and the 54/55 argument are external.
+\item \texttt{deficitCut} assumes the row count, total weight and
+deficit sum of either case, weights from eight through fourteen and
+$\sum_i(7r_i-B(m-1,r_i))\le\sum_j(8-d_j)d_j$ with the tabulated
+bounds. It bounds every seven-position sum strictly below 12 or 9
+respectively, and with two tens every six-position sum strictly
+below 10 or 7. The matrix interpretation and table inputs are external.
+\item For the canonical family of Lemma~\ref{rigid}, Lean checks
+the thirteen exceptions, positivity of their peak, absence of an
+admissible six, nonrepetition and the double count. Theorems
+\texttt{square} and \texttt{rectangle} give 54 and 61 for arbitrary
+avoiding outside extensions of this family. The structural reduction
+and relabelling precede the formal argument.
+\item \texttt{floorSeven} uses $W\ge151$, $7r\le S$,
+$W\le S+9r$ and $S\le65+r$. Theorems \texttt{collisions} and
+\texttt{anchor} justify the maximizing pair on seventeen columns
+given the sum bound and external pair cap.
+\end{itemize}
+The axiom audit records the actual transitive dependencies per
+declaration. For instance, \texttt{shape} uses all three listed
+axioms whereas \texttt{five\_count} uses only \texttt{propext}.
+The tactic name alone does not determine that list.
+
+The formal results leave the bibliographic premises, other profile
+and symmetry arguments, program correctness and exhaustive executions
+outside the kernel. They do not constitute formal proofs of all five
+exact values. The associated materials are identified in \cite{self}.
+
+\section{Consequences and the next index}
+For the square sequence A006615 \cite{sq}, with offset 4 and the
+same forbidden shape, the values at 15 and 16 are 129 and 145.
+They settle the lower bounds credited there to Rosero and Ye.
+They do not supply the intervening entries at 13 and 14 after
+Rosero's $a(12)=91$ in that sequence. For $n=13,14,17$, Rosero gives square
+witnesses with $102,114,158$ ones. Deleting a row of the square
+and averaging bounds its weight by
+$\lfloor nZ(n-1,n)/(n-1)\rfloor$, giving $104,116,159$.
+Thus the corresponding square thresholds lie in $[103,105]$,
+$[115,117]$ and $[159,160]$, respectively.
+
+For A006625 \cite{wide},
+with offset 3 and dimensions $n\times(n+2)$, Rosero's 89 and 102
+give the recorded 90 and 103 at 11 and 12. The classification
+adds uniqueness at 12. His weight 114 and the deletion bound 115
+give a threshold in $[115,116]$ at 13.
+
+Deleting row one (weight nine) from Ye's weight-172
+18-square gives 163 on $17\times18$. Applying \eqref{del} twice gives
+\[
+ Z(16,18)\le\left\lfloor\frac{18\cdot150}{17}\right\rfloor=158,
+ \qquad
+ Z(17,18)\le\left\lfloor\frac{17\cdot158}{16}\right\rfloor=167.
+\]
+Thus $164\le a(17)\le168$.
+
+\section{Conclusion}
+The five thresholds extend the contiguous range of A006622 through
+16. At order 15 a square bound already determines the rectangle
+once an extendible extremal square is found. At order 16 the rigid
+ten-column configuration controls only the saturated case. The
+last rectangular upper bound rests on one exhaustive implementation
+using seven-row prefixes and unrestricted column choices in the tail.
+Only a sample of the subtrees has a separate traversal. The next
+unresolved index in this analysis is 17.
+
+\appendix
+\section{Decodable lower certificates}\label{cert}
+Each block begins with decimal weight, row count and column count.
+Each subsequent hexadecimal word gives one row, most significant
+position first after padding to exactly $N$ binary digits. Continuation
+lines belong to the same block.
+\begin{center}\small
+\begin{verbatim}
+  W  m  N  rows
+ 96 12 13  097b 1c6d 1fe2 0fdc 12fe 198e 1b35 1557
+           072f 15b8 0cb6 1e1b
+108 13 14  1acf 2dcc 14be 2e3d 22d4 3cd1 1d2b 315d
+           3bb8 07db 37a5 1f56 09b7
+121 14 15  7fc0 7c3c 7333 70cf 4eab 4d57 2b9e 26f5
+           19f9 565a 55a6 3a66 256b 1f0d
+136 15 16  ff80 fc71 e36c d2da c9b6 3736 2dda 1eec
+           b1c7 aaab 9b1d 87f1 669d 55ab 4f47
+150 16 17  1d266 07e23 1e11e 1bb49 0f8ac 17585 0cfc4 10baf
+           0c56b 150f9 05957 0377c 0e3b1 0969f 1ac75 19db2
+102 12 14  197b 3c6d 2fe2 0fdc 22fe 398e 2b35 3557
+           072f 35b8 1cb6 2e1b
+128 15 15  53ce 319b 5dd0 3778 3f85 7a2c 0e9e 29f6
+           6ceb 62d5 5b33 1667 187d 45bd 7436
+144 16 16  3c6b 1eb5 0fda 876d c3b6 e15b f0ad 78d6
+           6be1 b5f0 da78 6d3c b61e 5b0f ad87 d6c3
+163 17 18  1d7c3 3fe00 07572 001ff 31cd8 08f6c 246b6 3265f
+           2ece5 16bd4 2b2ea 25a71 03fb9 38a8d 0e327 37093
+           1b949
+\end{verbatim}
+\end{center}
+For each block check that every word is below $2^N$ and the sum of
+population counts is $W$. For every $i<j<k$ count the bits in the
+bitwise AND of the three words. Alternatively test all masks of
+weight four, counting rows that contain the mask. The two maxima
+must be at most three and two respectively. The following table gives the row
+weights with multiplicities and the two histograms, beginning at
+intersection size zero. The last block deletes row one (weight nine)
+from Ye's 18-square.
+\[
+\begin{array}{r|l|rrrr|rrr}
+W&\text{rows}&\multicolumn{4}{c|}{\text{triples}}&
+\multicolumn{3}{c}{\text{quadruples}}\\\hline
+96&7^3\,8^6\,9^3&0&1&74&145&88&351&276\\
+108&6\,8^6\,9^6&11&0&92&183&173&465&363\\
+121&8^5\,9^9&1&24&159&180&236&774&355\\
+136&9^{14}\,10&0&34&153&268&343&980&497\\
+150&9^{10}\,10^6&0&46&188&326&500&1240&640\\
+102&8^6\,9^6&0&0&56&164&179&468&354\\
+128&8^8\,9^6\,10&0&54&169&232&236&732&397\\
+144&9^{16}&0&112&112&336&364&896&560\\
+163&9^{11}\,10^2\,11^4&75&6&189&410&845&1304&911
+\end{array}
+\]
+
+\section*{Data availability}
+The matrices are included above. A local sequence table covers
+indices 3 through 16. A separate text file gives the five extremal
+rectangles for indices 12 through 16 as binary rows.
+The search sources, finite enumeration
+transcripts, build and execution records, final cursor state,
+verification scripts and Lean proofs are retained locally.
+The intended release covers the source programs, inputs, proof
+files and evidence for reproducing the stated checks.
+The GitHub URL in the project reference identifies the intended public
+repository. The Zenodo DOI is a placeholder to be replaced after the
+first Zenodo publication when the author supplies the verified official
+locator. No public deposit of these materials is claimed here.
+
+\section*{AI use disclosure}
+OpenAI Codex assisted in the research and writing. Code assessments
+also involved Claude Opus 5.5, MiniMax M3.1-Flash, GLM, Gemini, Kimi,
+Meta AI (Muse Spark 1.3) and Qwen. Exact versions are unavailable for
+some tools.
+\paragraph{Mathematical analysis.}
+OpenAI Codex assisted with the support reductions, the exceptional
+families on five vertices and the translation of selected arguments
+into Lean. The finite premises are identified separately from the
+formal statements.
+\paragraph{Algorithm and code.}
+Codex assisted with the primary and audit Python programs, the C
+search, test design, the separate subtree traversal and comparison
+of the search records. These checks use different algorithms in
+several places, with shared development and no claim of independent
+authorship or blind implementation. The assessments examined the pair reduction,
+checkpoint transitions and the scope of positive tests. They
+informed stronger checks of inactive cursors and transition tests. The author ran the
+two full decisions. The numerical claims rely on local artifacts checked against
+primary sources, enumeration transcripts and execution records.
+We do not treat conversational assertions as evidence.
+\paragraph{Manuscript.}
+Codex assisted with drafting, source comparison and consistency checks.
+AI-assisted manuscript review was separate from code assessment.
+The manuscript reports were attributed to Claude, DeepSeek, GLM,
+Gemini, Grok, Meta AI, MiniMax, Mistral and Qwen. These attributions
+identify the review tools as reported, without independent verification
+of the underlying models.
+Carlo Corti takes full scientific responsibility for the mathematical
+statements, algorithm, implementation, numerical results, validation boundaries
+and conclusions.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{seq}
+N.~J.~A. Sloane, A006622, \emph{The On-Line Encyclopedia of Integer
+Sequences}, revision 35, 2026.
+\url{https://oeis.org/A006622},
+\url{https://oeis.org/history?seq=A006622},
+\url{https://oeis.org/A006622/b006622.txt}.
+
+\bibitem{guy}
+R. K. Guy, A many-facetted problem of Zarankiewicz, in
+\emph{The Many Facets of Graph Theory}, Lecture Notes in Mathematics
+110, Springer, 1969, pp.~129--148.
+\url{https://doi.org/10.1007/BFb0060112}.
+
+\bibitem{tan}
+J. Tan, \emph{An attack on Zarankiewicz's problem through SAT solving},
+arXiv:2203.02283v2, 2022.
+\url{https://doi.org/10.48550/arXiv.2203.02283}.
+
+\bibitem{kay}
+A. Kay, \emph{Efficient algorithms for the Zarankiewicz problem},
+19 April 2016, consulted 18 December 2026.\par\nobreak
+\url{https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf}.
+
+\bibitem{towell}
+A. Towell, \emph{Seven New Zarankiewicz Numbers $z(m,n;3,4)$},
+version 2, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.20636180}.
+
+\bibitem{ros}
+E. Rosero, \emph{Zarankiewicz numbers $z(m,n;3,4)$: SAT witnesses
+and DRAT-certified exact values (OEIS A006615 and A006625)},
+version 4, Zenodo, 19 August 2026.
+\url{https://doi.org/10.5281/zenodo.22018548}.
+
+\bibitem{ye}
+F. Ye, \emph{Improved lower bounds for Zarankiewicz numbers
+$z(n,n;3,4)$, $n=16,18$--$23$ (OEIS A006615)}, Zenodo, 30 November 2026.
+\url{https://doi.org/10.5281/zenodo.24671075}.
+
+\bibitem{yeupper}
+F. Ye, \emph{Computer-Assisted Upper Bound $z(16,16;3,4)\le145$
+and Exact Zarankiewicz Values via Certified SAT Solvers},
+Zenodo, 8 December 2026.
+\url{https://doi.org/10.5281/zenodo.24974938}.
+
+\bibitem{sq}
+N.~J.~A. Sloane, A006615, \emph{The On-Line Encyclopedia of Integer
+Sequences}, consulted 18 December 2026. \url{https://oeis.org/A006615}.
+
+\bibitem{wide}
+N.~J.~A. Sloane, A006625, \emph{The On-Line Encyclopedia of Integer
+Sequences}, consulted 18 December 2026. \url{https://oeis.org/A006625}.
+
+\bibitem{lean}
+The Lean Language Reference, \emph{Validating a Lean Proof} and
+\emph{Lean 4.36.0}, 2026.
+\url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/},
+\url{https://lean-lang.org/doc/reference/latest/releases/v4.36.0/}.
+
+\bibitem{self}
+C. Corti, \emph{Five rectangular Zarankiewicz thresholds for three rows and four columns},
+GitHub repository and Zenodo archive, 2026.
+\url{https://github.com/carcorti/A006622};
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+\end{thebibliography}
+\end{document}

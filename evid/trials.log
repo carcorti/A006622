@@ -1,0 +1,132 @@
+a 152 307 109
+state_sha256=eb7d599de3bfdb3800cc52d4b83165d4e22ff9fa902c67abb95ca412393b7006 stride=307 offset=109 TRIAL W=152 session=1 generation=1 jobs=0/47 seven=0 kept=0 nodes=0 status=PARTIAL elapsed=0.428
+state_sha256=23e06f4f58785583184e6324cee808dfe5688afb6d03016ad0cf2f87b8b8c533 stride=307 offset=109 TRIAL W=152 session=1 generation=2 jobs=47/47 seven=257657 kept=262 nodes=288485 status=SAMPLE_DONE elapsed=0.727
+	Command being timed: "src/a006622 trial 8 100 152 307 109"
+	User time (seconds): 0.94
+	System time (seconds): 0.25
+	Percent of CPU this job got: 154%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 657512
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 172316
+	Voluntary context switches: 23
+	Involuntary context switches: 25
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10816
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+b 151 997 191
+state_sha256=2a0b1e0280aecad5c59b18856acf658dd90bf5fd6f7c66a8f18e3a6c686ba058 stride=997 offset=191 TRIAL W=151 session=1 generation=1 jobs=0/29 seven=0 kept=0 nodes=0 status=PARTIAL elapsed=0.434
+state_sha256=0788956690c24d47b71a06334bf394d37062fd72c5ddf7fb69d9893977816411 stride=997 offset=191 TRIAL W=151 session=1 generation=2 jobs=29/29 seven=848070 kept=12058 nodes=1428668 status=SAMPLE_DONE elapsed=1.394
+	Command being timed: "src/a006622 trial 8 100 151 997 191"
+	User time (seconds): 2.79
+	System time (seconds): 0.24
+	Percent of CPU this job got: 212%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 657396
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 172309
+	Voluntary context switches: 22
+	Involuntary context switches: 53
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10816
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+c 152 53 23
+state_sha256=ead2c4b37b6f62ee7890be97ddaeb8869de16f82247405b24eeb2ceec6aef8a0 stride=53 offset=23 TRIAL W=152 session=1 generation=1 jobs=0/274 seven=0 kept=0 nodes=0 status=PARTIAL elapsed=0.444
+state_sha256=0035ff3b3cb682f15a888c30a6ca532bc299d109eaefa7936bb0f4636f9e4418 stride=53 offset=23 TRIAL W=152 session=1 generation=2 jobs=274/274 seven=2033282 kept=11010 nodes=2288702 status=SAMPLE_DONE elapsed=1.593
+	Command being timed: "src/a006622 trial 8 100 152 53 23"
+	User time (seconds): 5.75
+	System time (seconds): 0.23
+	Percent of CPU this job got: 366%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 658312
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 172547
+	Voluntary context switches: 23
+	Involuntary context switches: 76
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10816
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+d 151 79 41
+state_sha256=b2e5a4bed35574cd792e9d315f0b3a507a1ef6f4451c3e8276afaa774c0d4578 stride=79 offset=41 TRIAL W=151 session=1 generation=1 jobs=0/363 seven=0 kept=0 nodes=0 status=PARTIAL elapsed=0.444
+state_sha256=22e2247a796fba1bbbf4dde6651b9516efc7b489b8f2844c61b034087ddd5e12 stride=79 offset=41 TRIAL W=151 session=1 generation=2 jobs=66/363 seven=470938 kept=41367 nodes=1125530 status=PARTIAL elapsed=4.009
+	Command being timed: "src/a006622 trial 1 5 151 79 41"
+	User time (seconds): 3.78
+	System time (seconds): 0.25
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 656800
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 172045
+	Voluntary context switches: 11
+	Involuntary context switches: 57
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10816
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+state_sha256=22e2247a796fba1bbbf4dde6651b9516efc7b489b8f2844c61b034087ddd5e12 stride=79 offset=41 TRIAL W=151 session=1 generation=2 jobs=66/363 seven=470938 kept=41367 nodes=1125530 status=PARTIAL elapsed=0.419
+state_sha256=d26cf56a57754de01c605c0d8d24d3e1637131faeb6e8f3a2eacb12effe18369 stride=79 offset=41 TRIAL W=151 session=2 generation=3 jobs=66/363 seven=470938 kept=41367 nodes=1125530 status=PARTIAL elapsed=0.427
+state_sha256=fa80d8b92f4537fe4d3edd576fd7fb07c358c7aa6e0917e93a86b11a264bdf13 stride=79 offset=41 TRIAL W=151 session=2 generation=4 jobs=361/363 seven=10831497 kept=623564 nodes=74889826 status=PARTIAL elapsed=20.435
+state_sha256=f6cabce636c361f24be2cd6bce7a1d8f11de4226655c7aee72d2cdbe192cdf4f stride=79 offset=41 TRIAL W=151 session=2 generation=5 jobs=362/363 seven=12092865 kept=823130 nodes=103272559 status=PARTIAL elapsed=40.441
+state_sha256=b3708a05ce24cb9472122e1580d801109560c7157904c93d3d500c3f7276258c stride=79 offset=41 TRIAL W=151 session=2 generation=6 jobs=363/363 seven=12411981 kept=898556 nodes=112690555 status=SAMPLE_DONE elapsed=50.176
+	Command being timed: "src/a006622 resume 8 140"
+	User time (seconds): 118.84
+	System time (seconds): 0.26
+	Percent of CPU this job got: 237%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 660120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 172389
+	Voluntary context switches: 339
+	Involuntary context switches: 1077
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 21640
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,55 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+cea47613717264ea263659654e033ce4348828dbf5e15a8db1084f048d26ff40  Anchor.lean
+90a2c0f98840b3daac9e8451614b8914ae5dbe0a3fbfd7d34b20b92fcfdb785f  Audit.lean
+f445eeee32d20a855788834ee2c932f7a8f4ba2b5777059c19ca5e1ad87131c4  Core622.lean
+4c0c638b48f79180faf951753990cf12049437c3c8ea071adee43ca20d012b47  Deficit.lean
+fa30c0f3a4b32ac6fe7e5546fb43725219661fb40171fd4f01fee44a4004c012  Five.lean
+75a866ae894d7807614c13ec6700ca2b69fc6d51639c4fc776b64e3090eaf133  Lower.lean
+0abc52b364ea6f6982194973ab07ad6c7e2de99145c9eec8d30ea02686105b24  Outside.lean
+ee6f19bf3fefbc9c95e44334e983e70a740cae7165c402b9efbfa3840949ee28  Seven.lean
+Build Core622
+Build Lower
+Build Seven
+Build Deficit
+Build Five
+Build Outside
+Build Anchor
+Build Audit
+'A006622.mem_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.lower13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.lower15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.lower16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.repeated' depends on axioms: [propext]
+'A006622.distinctFive' depends on axioms: [propext]
+'A006622.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.deficitCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.five_count' depends on axioms: [propext]
+'A006622.positive' depends on axioms: [propext]
+'A006622.six_empty' depends on axioms: [propext]
+'A006622.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.floorSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006622.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS clean build and 24 axiom audits
+replaying Core622
+replaying Lower
+replaying Seven
+replaying Deficit
+replaying Five
+replaying Outside
+replaying Anchor
+replaying Audit
+PASS sequential kernel replay
+replaying Audit with --fresh
+PASS fresh kernel replay including imports
+elapsed=111.28 maxRSS_KiB=3106400
