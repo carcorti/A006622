@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-TEX = Path("paper/A006622_v3.tex")
+TEX = Path("paper/A006622.tex")
 PY = [sys.executable, "-B"]
 sha = lambda data: hashlib.sha256(data).hexdigest()
 

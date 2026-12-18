@@ -34,7 +34,7 @@ def choices(k):
 eight,seven=choices(8),choices(7)
 
 # Rosero v4, W=102. Decode the copy printed in the appendix.
-tex=Path(__file__).resolve().parents[1]/"paper/A006622_v3.tex"
+tex=Path(__file__).resolve().parents[1]/"paper/A006622.tex"
 words=tex.read_text().split("  W  m  N  rows\n")[1].split()
 require(words[85:88]==["102","12","14"])
 lines=[format(int(h,16),"014b") for h in words[88:100]]

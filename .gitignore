@@ -11,6 +11,7 @@ __pycache__/
 /paper/*.log
 /paper/*.out
 /paper/*.pdf
+!/paper/A006622.pdf
 /paper/*.synctex.gz
 
 # Local search and editor files

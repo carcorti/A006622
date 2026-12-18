@@ -13,10 +13,14 @@ that submatrix. The orientations of the two dimensions matter.
 | Threshold | 97 | 109 | 122 | 137 | 151 |
 
 The next index remains open here, with `164 <= a(17) <= 168`.
-[The paper](paper/A006622_v3.tex) gives the proofs, literature inputs,
-search reductions and nine hexadecimal certificates. Its bibliography
-is embedded. The date and v1.0 in [CITATION.cff](CITATION.cff) are proposed
-release metadata. The Zenodo DOI with x characters is a placeholder.
+[The paper (PDF)](paper/A006622.pdf) gives the proofs, literature inputs,
+search reductions and nine hexadecimal certificates. The [LaTeX source](paper/A006622.tex)
+includes the bibliography.
+
+[GitHub release v1.0.1](https://github.com/carcorti/A006622/releases/tag/v1.0.1) ·
+[Zenodo series DOI](https://doi.org/10.5281/zenodo.25385548) ·
+[Citation metadata](CITATION.cff)
+
 Please cite the paper and identify the software version used. The software
 is available under the [MIT license](LICENSE).
 
@@ -68,7 +72,7 @@ python3 -IB verify.py --tex
 | `--native` | Linux x86-64 with procfs, GNU Make, GCC 13.3.0 as gcc-13, OpenMP and OpenSSL 3.0.13 development files. Builds and runs `make check` in a scratch copy of src, verifies the catalogue, four trial subtrees, synthetic transitions and the positive fixture. |
 | `--sample` | Includes native checks. Replays 16 stratified jobs and two additional jobs in Python against the historical cursors. |
 | `--lean` | Bash, GNU coreutils and preinstalled Lean 4.36.0 with leanchecker and the bundled standard library on x86-64 Linux. Allow at least 4 GiB free memory. |
-| `--tex` | Two pdfLaTeX draft passes with geometry, amsmath, amssymb, amsthm, booktabs, lmodern, microtype and hyperref. No PDF is written. |
+| `--tex` | Two pdfLaTeX draft passes with geometry, amsmath, amssymb, amsthm, booktabs, lmodern, microtype and hyperref. This check leaves the published PDF unchanged. |
 
 ### Finite arguments
 

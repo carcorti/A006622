@@ -14,7 +14,7 @@ _, rosero, ye = sys.argv
 for path, digest in [(rosero, "8281395a86f130368472364e6a4f48f5f4da29a74564c0f81209a338b1f95d10"),
                      (ye, "aacbc25991cd5af5bc397a45509a14672135ed406560ff5e15d47d1ba29a2af6")]:
     require(hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest)
-tex = Path(__file__).resolve().parents[1] / "paper/A006622_v3.tex"
+tex = Path(__file__).resolve().parents[1] / "paper/A006622.tex"
 words = tex.read_text().split("  W  m  N  rows\n")[1].split("\\end{verbatim}")[0].split()
 blocks = {}
 while words:

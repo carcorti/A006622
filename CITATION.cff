@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying article and identify the software version used. The DOI is provisional."
+message: "Please cite the accompanying article and identify the software version used. The Zenodo DOI identifies all releases."
 type: software
 title: "A006622: Rectangular Zarankiewicz thresholds, certificates and search programs"
 authors:
@@ -14,12 +14,11 @@ keywords:
   - exhaustive search
   - Lean
 license: MIT
-version: v1.0
-# Intended date for this draft. Confirm before release.
+version: v1.0.1
 date-released: 2026-12-18
 repository-code: "https://github.com/carcorti/A006622"
-doi: "10.5281/zenodo.xxxxxxxx"
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+doi: "10.5281/zenodo.25385548"
+url: "https://doi.org/10.5281/zenodo.25385548"
 preferred-citation:
   type: article
   title: "Five rectangular Zarankiewicz thresholds for three rows and four columns"
@@ -28,5 +27,5 @@ preferred-citation:
       given-names: Carlo
       email: carlo.corti@outlook.com
   year: 2026
-  doi: "10.5281/zenodo.xxxxxxxx"
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: "10.5281/zenodo.25385548"
+  url: "https://doi.org/10.5281/zenodo.25385548"

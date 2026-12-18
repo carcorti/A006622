@@ -9,8 +9,8 @@ def sha(x):return hashlib.sha256(x).hexdigest()
 # OEIS A006622, historical prefix through n=11, checked 2026-12-18.
 old=list(enumerate([12,18,26,33,41,51,61,73,85],3))
 prefix=''.join(f'{i} {v}\n' for i,v in old)
-tex=P('paper/A006622_v3.tex').read_text()
-check(sha(tex.encode())=='6a95eed93d1c7b3626858f6a6f47a3bea38f964128de7dd61c43539f932d8762')
+tex=P('paper/A006622.tex').read_text()
+check(sha(tex.encode())=='41773f96b338be07f9fb308cebe33c30db172354f49081a206dbd39d45878c77')
 def table(label):
     l=next(x for x in tex.splitlines() if x.startswith(label+'&'))
     return [int(x) for x in l.split('\\')[0].split('&')[1:]]
